@@ -7,17 +7,24 @@ export const usePosts = () => {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    const controller = new AbortController();
+    const signal = controller.signal;
+
     const fetchPosts = async () => {
+      setLoading(true);
       try {
-        const res = await fetch("https://jsonplaceholder.typicode.com/posts");
-        if (!res.ok) throw new Error("Failed to fetch posts");
-        const data: Post[] = await res.json();
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/posts",
+          { signal }
+        );
+        if (!response.ok) throw new Error("Failed to fetch posts");
+        const data: Post[] = await response.json();
         setPosts(data);
       } catch (err: unknown) {
-        if (err instanceof Error) {
-          setError(err.message);
+        if ((err as any).name === "AbortError") {
+          console.log("Fetch aborted");
         } else {
-          setError("An unknown error occurred");
+          setError((err as Error).message);
         }
       } finally {
         setLoading(false);
@@ -25,6 +32,10 @@ export const usePosts = () => {
     };
 
     fetchPosts();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return { posts, loading, error };
