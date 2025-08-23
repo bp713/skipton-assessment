@@ -12,6 +12,7 @@ export const usePosts = () => {
 
     const fetchPosts = async () => {
       setLoading(true);
+      setError(null);
       try {
         const response = await fetch(
           "https://jsonplaceholder.typicode.com/posts",
@@ -21,8 +22,8 @@ export const usePosts = () => {
         const data: Post[] = await response.json();
         setPosts(data);
       } catch (err: unknown) {
-        if ((err as any).name === "AbortError") {
-          console.log("Fetch aborted");
+        if (isAbortError(err)) {
+          // Fetch was aborted, do nothing
         } else {
           setError((err as Error).message);
         }
@@ -33,10 +34,13 @@ export const usePosts = () => {
 
     fetchPosts();
 
-    return () => {
-      controller.abort();
-    };
+    return () => controller.abort();
   }, []);
 
   return { posts, loading, error };
 };
+
+// Type guard for AbortError
+function isAbortError(error: unknown): error is DOMException {
+  return error instanceof DOMException && error.name === "AbortError";
+}
