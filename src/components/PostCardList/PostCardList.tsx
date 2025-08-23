@@ -2,24 +2,18 @@ import React from "react";
 import PostCard from "../PostCard/PostCard";
 import { Post } from "../../types/PostsTypes";
 
-type PostCardListProps = {
+interface PostCardListProps {
   posts: Post[];
-};
+}
 
-const PostCardList: React.FC<PostCardListProps> = ({ posts }) => {
-  if (!posts.length) {
-    return <p className="text-gray-500">No posts available.</p>;
-  }
-
-  return (
-    <ul className="flex flex-wrap gap-4">
-      {posts.map((post) => (
-        <li key={post.id}>
-          <PostCard title={post.title} body={post.body} />
-        </li>
-      ))}
-    </ul>
-  );
-};
+const PostCardList: React.FC<PostCardListProps> = ({ posts }) => (
+  <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+    {posts.map((post) => (
+      <li key={post.id}>
+        <PostCard post={post} />
+      </li>
+    ))}
+  </ul>
+);
 
 export default PostCardList;
