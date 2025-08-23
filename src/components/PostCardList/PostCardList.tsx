@@ -1,11 +1,6 @@
 import React from "react";
 import PostCard from "../PostCard/PostCard";
-
-type Post = {
-  id: number;
-  title: string;
-  body: string;
-};
+import { Post } from "../../types/PostsTypes";
 
 type PostCardListProps = {
   posts: Post[];
@@ -17,11 +12,13 @@ const PostCardList: React.FC<PostCardListProps> = ({ posts }) => {
   }
 
   return (
-    <div className="flex flex-wrap gap-4">
+    <ul className="flex flex-wrap gap-4">
       {posts.map((post) => (
-        <PostCard key={post.id} title={post.title} body={post.body} />
+        <li key={post.id}>
+          <PostCard title={post.title} body={post.body} />
+        </li>
       ))}
-    </div>
+    </ul>
   );
 };
 
