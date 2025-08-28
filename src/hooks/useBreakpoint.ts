@@ -1,15 +1,17 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 
 export type Breakpoint = "sm" | "md" | "lg";
 
 export const useBreakpoint = (): Breakpoint => {
   const [breakpoint, setBreakpoint] = useState<Breakpoint>("lg");
 
+  const mediaQueries = useMemo(() => ({
+    small: window.matchMedia("(max-width: 639px)"),
+    medium: window.matchMedia("(min-width: 640px) and (max-width: 767px)")
+  }), []);
+
   useEffect(() => {
-    const small = window.matchMedia("(max-width: 639px)");
-    const medium = window.matchMedia(
-      "(min-width: 640px) and (max-width: 767px)"
-    );
+    const { small, medium } = mediaQueries;
 
     const update = () => {
       if (small.matches) setBreakpoint("sm");
@@ -25,7 +27,7 @@ export const useBreakpoint = (): Breakpoint => {
       small.removeEventListener("change", update);
       medium.removeEventListener("change", update);
     };
-  }, []);
+  }, [mediaQueries]);
 
   return breakpoint;
 };
