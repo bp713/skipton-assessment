@@ -4,19 +4,15 @@ import PaginationControls from "../components/PaginationControls/PaginationContr
 import { usePosts } from "../hooks/usePosts";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 
+const POSTS_PER_PAGE_MAP = {
+  sm: 4,
+  md: 6,
+  lg: 9,
+} as const;
+
 const PostsPage: React.FC = () => {
   const breakpoint = useBreakpoint();
-  const POSTS_PER_PAGE = useMemo(() => {
-    switch (breakpoint) {
-      case "sm":
-        return 4;
-      case "md":
-        return 6;
-      case "lg":
-      default:
-        return 9;
-    }
-  }, [breakpoint]);
+  const POSTS_PER_PAGE = POSTS_PER_PAGE_MAP[breakpoint] || 9;
 
   const [currentPage, setCurrentPage] = useState(1);
   const { posts, loading, error, totalPages } = usePosts(
