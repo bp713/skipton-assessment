@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useLayoutEffect } from "react";
 import { Breakpoint } from "../types/BreakpointTypes";
 
 export const useBreakpoint = (): Breakpoint => {
   const [breakpoint, setBreakpoint] = useState<Breakpoint>(Breakpoint.Large);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (typeof window === "undefined") return;
 
     const small = window.matchMedia("(max-width: 639px)");
