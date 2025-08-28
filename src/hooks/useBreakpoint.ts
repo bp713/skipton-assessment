@@ -1,27 +1,21 @@
-import { useState, useEffect, useMemo } from "react";
-
-export type Breakpoint = "sm" | "md" | "lg";
+import { useState, useEffect } from "react";
+import { Breakpoint } from "../types/BreakpointTypes";
 
 export const useBreakpoint = (): Breakpoint => {
-  const [breakpoint, setBreakpoint] = useState<Breakpoint>("lg");
-
-  const mediaQueries = useMemo(() => {
-    if (typeof window === 'undefined') return { small: null, medium: null };
-    return {
-      small: window.matchMedia("(max-width: 639px)"),
-      medium: window.matchMedia("(min-width: 640px) and (max-width: 767px)")
-    };
-  }, []);
+  const [breakpoint, setBreakpoint] = useState<Breakpoint>(Breakpoint.Large);
 
   useEffect(() => {
-    const { small, medium } = mediaQueries;
-    
-    if (!small || !medium) return;
+    if (typeof window === "undefined") return;
+
+    const small = window.matchMedia("(max-width: 639px)");
+    const medium = window.matchMedia(
+      "(min-width: 640px) and (max-width: 767px)"
+    );
 
     const update = () => {
-      if (small.matches) setBreakpoint("sm");
-      else if (medium.matches) setBreakpoint("md");
-      else setBreakpoint("lg");
+      if (small.matches) setBreakpoint(Breakpoint.Small);
+      else if (medium.matches) setBreakpoint(Breakpoint.Medium);
+      else setBreakpoint(Breakpoint.Large);
     };
 
     update();
@@ -32,7 +26,7 @@ export const useBreakpoint = (): Breakpoint => {
       small.removeEventListener("change", update);
       medium.removeEventListener("change", update);
     };
-  }, [mediaQueries]);
+  }, []);
 
   return breakpoint;
 };

@@ -1,13 +1,14 @@
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import PostCardList from "../components/PostCardList/PostCardList";
 import PaginationControls from "../components/PaginationControls/PaginationControls";
 import { usePosts } from "../hooks/usePosts";
 import { useBreakpoint } from "../hooks/useBreakpoint";
+import { Breakpoint } from "../types/BreakpointTypes";
 
 const POSTS_PER_PAGE_MAP = {
-  sm: 4,
-  md: 6,
-  lg: 9,
+  [Breakpoint.Small]: 4,
+  [Breakpoint.Medium]: 6,
+  [Breakpoint.Large]: 9,
 } as const;
 
 const PostsPage: React.FC = () => {
@@ -19,6 +20,7 @@ const PostsPage: React.FC = () => {
     currentPage,
     POSTS_PER_PAGE
   );
+  useEffect(() => setCurrentPage(1), [POSTS_PER_PAGE]);
 
   const headingRef = useRef<HTMLHeadingElement>(null);
 
