@@ -137,3 +137,25 @@ test("current page at end shows only leading ellipsis", () => {
   expect(screen.getByText("14")).toBeInTheDocument();
   expect(screen.getByText("15")).toBeInTheDocument();
 });
+
+test("matches snapshot for small pagination", () => {
+  const { container } = render(
+    <PaginationControls
+      currentPage={2}
+      totalPages={5}
+      onPageChange={mockOnPageChange}
+    />
+  );
+  expect(container).toMatchSnapshot();
+});
+
+test("matches snapshot for large pagination with ellipsis", () => {
+  const { container } = render(
+    <PaginationControls
+      currentPage={10}
+      totalPages={20}
+      onPageChange={mockOnPageChange}
+    />
+  );
+  expect(container).toMatchSnapshot();
+});

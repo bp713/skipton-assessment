@@ -1,0 +1,101 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`matches snapshot for large pagination with ellipsis 1`] = `
+<div>
+  <div
+    class="flex flex-wrap justify-center gap-2 mt-6"
+  >
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      1
+    </button>
+    <span
+      class="px-2"
+    >
+      ...
+    </span>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      7
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      8
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      9
+    </button>
+    <button
+      aria-current="page"
+      class="px-3 py-1 rounded bg-blue-600 text-white"
+    >
+      10
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      11
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      12
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      13
+    </button>
+    <span
+      class="px-2"
+    >
+      ...
+    </span>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      20
+    </button>
+  </div>
+</div>
+`;
+
+exports[`matches snapshot for small pagination 1`] = `
+<div>
+  <div
+    class="flex flex-wrap justify-center gap-2 mt-6"
+  >
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      1
+    </button>
+    <button
+      aria-current="page"
+      class="px-3 py-1 rounded bg-blue-600 text-white"
+    >
+      2
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      3
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      4
+    </button>
+    <button
+      class="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300"
+    >
+      5
+    </button>
+  </div>
+</div>
+`;

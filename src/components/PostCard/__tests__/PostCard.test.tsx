@@ -27,3 +27,8 @@ test("applies correct CSS classes", () => {
   const article = screen.getByRole("article");
   expect(article).toHaveClass("border", "rounded-xl", "p-4", "bg-white");
 });
+
+test("matches snapshot", () => {
+  const { container } = render(<PostCard post={mockPost} />);
+  expect(container).toMatchSnapshot();
+});
