@@ -12,7 +12,7 @@ const PostCardList: React.FC<PostCardListProps> = ({ posts }) => (
       <li key={post.id}>
         <PostCard post={post} />
       </li>
-    )) || []}
+    ))}
   </ul>
 );
 
