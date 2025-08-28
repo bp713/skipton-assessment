@@ -43,21 +43,26 @@ const PostsPage: React.FC = () => {
         {error}
       </p>
     );
-
   return (
     <main className="p-6">
       <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold mb-4">
         Posts
       </h1>
-      <div aria-live="polite" className="sr-only">
-        Page {currentPage} of {totalPages}
-      </div>
-      <PostCardList posts={currentPosts} />
-      <PaginationControls
-        currentPage={currentPage}
-        totalPages={totalPages}
-        onPageChange={setCurrentPage}
-      />
+      {posts.length === 0 ? (
+        <p className="text-gray-600">No posts available.</p>
+      ) : (
+        <>
+          <div aria-live="polite" className="sr-only">
+            Page {currentPage} of {totalPages}
+          </div>
+          <PostCardList posts={currentPosts} />
+          <PaginationControls
+            currentPage={currentPage}
+            totalPages={totalPages}
+            onPageChange={setCurrentPage}
+          />
+        </>
+      )}
     </main>
   );
 };
