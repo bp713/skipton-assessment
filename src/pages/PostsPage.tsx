@@ -44,10 +44,15 @@ const PostsPage: React.FC = () => {
       </p>
     );
   return (
-    <main className="p-6">
-      <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold mb-4">
-        Posts
-      </h1>
+    <main className="min-h-screen bg-gray-50">
+      <header className="bg-white shadow-sm border-b">
+        <div className="max-w-7xl mx-auto px-6 py-8 text-center">
+          <h1 ref={headingRef} tabIndex={-1} className="text-3xl font-bold text-gray-900">
+            Posts
+          </h1>
+        </div>
+      </header>
+      <div className="max-w-7xl mx-auto px-6 py-8">
       {posts.length === 0 ? (
         <p className="text-gray-600">No posts available.</p>
       ) : (
@@ -63,6 +68,7 @@ const PostsPage: React.FC = () => {
           />
         </>
       )}
+      </div>
     </main>
   );
 };
