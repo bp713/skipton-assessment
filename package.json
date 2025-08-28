@@ -53,6 +53,7 @@
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
     "autoprefixer": "^10.4.21",
+    "eslint": "^8.57.1",
     "eslint-plugin-playwright": "^2.2.2",
     "jest": "^30.0.5",
     "postcss": "^8.5.6",
