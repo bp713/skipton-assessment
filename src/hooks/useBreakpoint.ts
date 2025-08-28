@@ -5,13 +5,18 @@ export type Breakpoint = "sm" | "md" | "lg";
 export const useBreakpoint = (): Breakpoint => {
   const [breakpoint, setBreakpoint] = useState<Breakpoint>("lg");
 
-  const mediaQueries = useMemo(() => ({
-    small: window.matchMedia("(max-width: 639px)"),
-    medium: window.matchMedia("(min-width: 640px) and (max-width: 767px)")
-  }), []);
+  const mediaQueries = useMemo(() => {
+    if (typeof window === 'undefined') return { small: null, medium: null };
+    return {
+      small: window.matchMedia("(max-width: 639px)"),
+      medium: window.matchMedia("(min-width: 640px) and (max-width: 767px)")
+    };
+  }, []);
 
   useEffect(() => {
     const { small, medium } = mediaQueries;
+    
+    if (!small || !medium) return;
 
     const update = () => {
       if (small.matches) setBreakpoint("sm");
