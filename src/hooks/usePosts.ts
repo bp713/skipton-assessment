@@ -23,7 +23,7 @@ export const usePosts = (page: number, limit: number) => {
         if (!res.ok) throw new Error("Failed to fetch posts");
 
         const totalCount = res.headers.get("X-Total-Count");
-        if (totalCount) {
+        if (totalCount && limit > 0) {
           setTotalPages(Math.ceil(parseInt(totalCount, 10) / limit));
         }
 
