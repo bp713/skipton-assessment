@@ -1,31 +1,37 @@
 import { useState, useEffect } from "react";
 import { Post } from "../types/PostsTypes";
 
-export const usePosts = () => {
+export const usePosts = (page: number, limit: number) => {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [totalPages, setTotalPages] = useState<number>(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    const signal = controller.signal;
 
     const fetchPosts = async () => {
       setLoading(true);
       setError(null);
+
       try {
-        const response = await fetch(
-          "https://jsonplaceholder.typicode.com/posts",
-          { signal }
+        const res = await fetch(
+          `https://jsonplaceholder.typicode.com/posts?_page=${page}&_limit=${limit}`,
+          { signal: controller.signal }
         );
-        if (!response.ok) throw new Error("Failed to fetch posts");
-        const data: Post[] = await response.json();
+
+        if (!res.ok) throw new Error("Failed to fetch posts");
+
+        const totalCount = res.headers.get("X-Total-Count");
+        if (totalCount) {
+          setTotalPages(Math.ceil(parseInt(totalCount, 10) / limit));
+        }
+
+        const data: Post[] = await res.json();
         setPosts(data);
-      } catch (err: unknown) {
-        if (isAbortError(err)) {
-          // Fetch was aborted, do nothing
-        } else {
-          setError((err as Error).message);
+      } catch (err) {
+        if (err instanceof Error && err.name !== "AbortError") {
+          setError(err.message);
         }
       } finally {
         setLoading(false);
@@ -33,14 +39,8 @@ export const usePosts = () => {
     };
 
     fetchPosts();
-
     return () => controller.abort();
-  }, []);
+  }, [page, limit]);
 
-  return { posts, loading, error };
+  return { posts, loading, error, totalPages };
 };
-
-// Type guard for AbortError
-function isAbortError(error: unknown): error is DOMException {
-  return error instanceof DOMException && error.name === "AbortError";
-}
