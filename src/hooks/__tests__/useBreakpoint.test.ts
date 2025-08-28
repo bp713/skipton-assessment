@@ -1,7 +1,6 @@
 import { renderHook } from "@testing-library/react";
 import { useBreakpoint } from "../useBreakpoint";
 
-// Mock window.matchMedia
 const mockMatchMedia = (matches: boolean) => ({
   matches,
   addEventListener: jest.fn(),
