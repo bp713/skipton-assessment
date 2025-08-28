@@ -47,7 +47,7 @@ test("calls onPageChange when button clicked", async () => {
     />
   );
 
-  await userEvent.click(screen.getByText("3"));
+  userEvent.click(screen.getByText("3"));
   expect(mockOnPageChange).toHaveBeenCalledWith(3);
 });
 
@@ -99,14 +99,14 @@ test("shows first and last page buttons with ellipsis", async () => {
 
   const firstPageButton = screen.getByText("1");
   const lastPageButton = screen.getByText("20");
-  
+
   expect(firstPageButton).toBeInTheDocument();
   expect(lastPageButton).toBeInTheDocument();
-  
-  await userEvent.click(firstPageButton);
+
+  userEvent.click(firstPageButton);
   expect(mockOnPageChange).toHaveBeenCalledWith(1);
-  
-  await userEvent.click(lastPageButton);
+
+  userEvent.click(lastPageButton);
   expect(mockOnPageChange).toHaveBeenCalledWith(20);
 });
 
