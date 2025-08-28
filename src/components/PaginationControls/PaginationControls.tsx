@@ -11,11 +11,25 @@ const PaginationControls: React.FC<PaginationControlsProps> = ({
   totalPages,
   onPageChange,
 }) => {
-  const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+  const getVisiblePages = () => {
+    if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1);
+    
+    const start = Math.max(1, currentPage - 3);
+    const end = Math.min(totalPages, start + 6);
+    return Array.from({ length: end - start + 1 }, (_, i) => start + i);
+  };
+
+  const visiblePages = getVisiblePages();
 
   return (
     <div className="flex flex-wrap justify-center gap-2 mt-6">
-      {pages.map((page) => (
+      {currentPage > 4 && totalPages > 7 && (
+        <>
+          <button onClick={() => onPageChange(1)} className="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300">1</button>
+          <span className="px-2">...</span>
+        </>
+      )}
+      {visiblePages.map((page) => (
         <button
           key={page}
           onClick={() => onPageChange(page)}
@@ -29,6 +43,12 @@ const PaginationControls: React.FC<PaginationControlsProps> = ({
           {page}
         </button>
       ))}
+      {currentPage < totalPages - 3 && totalPages > 7 && (
+        <>
+          <span className="px-2">...</span>
+          <button onClick={() => onPageChange(totalPages)} className="px-3 py-1 rounded bg-gray-200 text-gray-800 hover:bg-gray-300">{totalPages}</button>
+        </>
+      )}
     </div>
   );
 };
