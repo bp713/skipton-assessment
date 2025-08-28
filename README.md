@@ -14,7 +14,8 @@ Accessibility has been considered. Adding appropriate aria labels and controllin
 Tests have been added following the Testing Pyramid.
 A high level End to End tests has been added using playwright.
 A few Integration tests have been added at the page level.
-Each component has been unit tested.
+Add Unit Tests to each component and hook.
+Also added jest-axe tests to check accessibility.
 
 ---
 

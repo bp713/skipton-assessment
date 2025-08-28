@@ -1,5 +1,6 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "jest-axe";
 import PostsPage from "../PostsPage";
 
 // Mock the hooks
@@ -11,9 +12,9 @@ const mockUseBreakpoint = require("../../hooks/useBreakpoint")
   .useBreakpoint as jest.Mock;
 
 const mockPosts = [
-  { id: 1, title: "Post 1", body: "Body 1", userId: 1 },
-  { id: 2, title: "Post 2", body: "Body 2", userId: 2 },
-  { id: 3, title: "Post 3", body: "Body 3", userId: 3 },
+  { id: 1, title: "Post 1", body: "Body 1" },
+  { id: 2, title: "Post 2", body: "Body 2" },
+  { id: 3, title: "Post 3", body: "Body 3" },
 ];
 
 beforeEach(() => {
@@ -121,4 +122,56 @@ test("focus management on page change", async () => {
   await waitFor(() => {
     expect(heading).toHaveFocus();
   });
+});
+
+test("has no accessibility violations in normal state", async () => {
+  mockUsePosts.mockReturnValue({
+    posts: mockPosts,
+    loading: false,
+    error: null,
+    totalPages: 2,
+  });
+
+  const { container } = render(<PostsPage />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+test("has no accessibility violations in empty state", async () => {
+  mockUsePosts.mockReturnValue({
+    posts: [],
+    loading: false,
+    error: null,
+    totalPages: 0,
+  });
+
+  const { container } = render(<PostsPage />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+test("has no accessibility violations in error state", async () => {
+  mockUsePosts.mockReturnValue({
+    posts: [],
+    loading: false,
+    error: "Failed to fetch posts",
+    totalPages: 0,
+  });
+
+  const { container } = render(<PostsPage />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+test("has no accessibility violations in loading state", async () => {
+  mockUsePosts.mockReturnValue({
+    posts: [],
+    loading: true,
+    error: null,
+    totalPages: 0,
+  });
+
+  const { container } = render(<PostsPage />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
 });

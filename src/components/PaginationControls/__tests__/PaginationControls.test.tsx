@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { axe } from "jest-axe";
 import PaginationControls from "../PaginationControls";
 
 const mockOnPageChange = jest.fn();
@@ -158,4 +159,28 @@ test("matches snapshot for large pagination with ellipsis", () => {
     />
   );
   expect(container).toMatchSnapshot();
+});
+
+test("has no accessibility violations with small pagination", async () => {
+  const { container } = render(
+    <PaginationControls
+      currentPage={2}
+      totalPages={5}
+      onPageChange={mockOnPageChange}
+    />
+  );
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
+});
+
+test("has no accessibility violations with large pagination", async () => {
+  const { container } = render(
+    <PaginationControls
+      currentPage={10}
+      totalPages={20}
+      onPageChange={mockOnPageChange}
+    />
+  );
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
 });

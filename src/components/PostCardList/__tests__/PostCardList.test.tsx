@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import { axe } from "jest-axe";
 import PostCardList from "../PostCardList";
 import { Post } from "../../../types/PostsTypes";
 
@@ -43,4 +44,10 @@ test("renders posts in correct order", () => {
   expect(listItems[0]).toHaveTextContent("First Post");
   expect(listItems[1]).toHaveTextContent("Second Post");
   expect(listItems[2]).toHaveTextContent("Third Post");
+});
+
+test("has no accessibility violations", async () => {
+  const { container } = render(<PostCardList posts={mockPosts} />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
 });

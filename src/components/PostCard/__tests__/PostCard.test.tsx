@@ -1,11 +1,12 @@
 import { render, screen } from "@testing-library/react";
+import { axe } from "jest-axe";
 import PostCard from "../PostCard";
 
 const mockPost = {
   id: 1,
   title: "Test Post Title",
   body: "Test post body content",
-  userId: 1,
+
 };
 
 test("renders post title and body", () => {
@@ -31,4 +32,10 @@ test("applies correct CSS classes", () => {
 test("matches snapshot", () => {
   const { container } = render(<PostCard post={mockPost} />);
   expect(container).toMatchSnapshot();
+});
+
+test("has no accessibility violations", async () => {
+  const { container } = render(<PostCard post={mockPost} />);
+  const results = await axe(container);
+  expect(results).toHaveNoViolations();
 });
