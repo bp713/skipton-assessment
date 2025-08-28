@@ -1,14 +1,29 @@
-# React TypeScript Starter
+# Skipton Building Society Assessment
 
-A starter template for a **React** project using **TypeScript**, with **Jest** for unit testing and **Playwright** for end-to-end (E2E) testing.
+A simple app that fetches posts from JSON placeholder and displays them in a list.
+
+## Features
+
+Displays Posts on Cards.
+Uses Pagination to limit the number displayed on one screen at any time.
+Number of cards and layout is responsive to screen size
+Accessibility has been considered. Adding appropriate aria labels and controlling focus when switching pages.
+
+## Testing
+
+Tests have been added following the Testing Pyramid.
+A high level End to End tests has been added using playwright.
+A few Integration tests have been added at the page level.
+Each component has been unit tested.
 
 ---
 
-## Features
+## Tools
 
 - React + TypeScript
 - Jest for unit and integration tests
 - Playwright for E2E tests
+- Tailwind for styling
 
 ---
 
