@@ -4,18 +4,36 @@ A simple app that fetches posts from JSON placeholder and displays them in a lis
 
 ## Features
 
-Displays Posts on Cards.
-Uses Pagination to limit the number displayed on one screen at any time.
-Number of cards and layout is responsive to screen size
-Accessibility has been considered. Adding appropriate aria labels and controlling focus when switching pages.
+- **Post Display**: Clean card-based layout for posts
+- **Responsive Pagination**: Adapts posts per page based on screen size (4/6/9)
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **Accessibility**: WCAG compliant with ARIA labels, focus management, and keyboard navigation
+- **Error Handling**: Graceful loading and error states
 
-## Testing
+## Testing Strategy
 
-Tests have been added following the Testing Pyramid.
-A high level End to End tests has been added using playwright.
-A few Integration tests have been added at the page level.
-Add Unit Tests to each component and hook.
-Also added jest-axe tests to check accessibility.
+**Following the Testing Pyramid:**
+
+- **Unit Tests**: Individual components and hooks with jest-axe accessibility testing
+- **Integration Tests**: Page-level component interactions and user workflows
+- **E2E Tests**: Complete user journeys with Playwright
+- **Accessibility**: Comprehensive a11y testing at all levels
+
+## Potential Improvements
+
+I kept the app intentionally simple for this tech test, but for an enterprise-scale application I would consider:
+
+- **Data fetching & caching**: Use something like React Query for built-in caching, retries, background refetching, and request deduplication.
+- **User experience**: Add skeleton loaders or shimmer placeholders instead of plain "Loading..." text for smoother perceived performance.
+- **Error resilience**: Wrap key components in an `ErrorBoundary` with a user-friendly fallback UI.
+- **Error handling**: Differentiate between error types (404 not found, 500 server error, timeouts) and provide actionable messages or retry options.
+- **State management**: Currently, local state and custom hooks are sufficient. For more complex scenarios, a global state library like Redux could be considered.
+- **Performance optimizations**:
+  - Memoize frequently re-rendered components (`React.memo` for `PostCard` / `PostCardList`).
+  - Defer loading non-critical components with `React.lazy` and `Suspense`.
+  - Virtualization (react-window) is not required here because pagination already limits DOM size, but would be useful if switching to infinite scroll with large datasets.
+- **Accessibility**: Expand beyond basic focus management with skip links, reduced motion support, and richer screen reader announcements using `aria-live`.
+- **Telemetry**: Add production insights including error tracking, performance metrics, and user analytics to monitor app health and user experience.
 
 ---
 
@@ -85,3 +103,11 @@ Generate and view the HTML test report:
 ```bash
 npm run test:e2e:report
 ```
+
+### Code Quality
+
+```bash
+npm run lint
+```
+
+Linting is configured with ESLint, TypeScript, and Testing Library rules to maintain code quality and consistency.
